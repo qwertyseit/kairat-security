@@ -249,7 +249,7 @@
   html.nav-scrolling { scroll-behavior: auto !important; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    *, *::before, *::after { transition: none !important; }
   }
 
   body {
@@ -431,7 +431,9 @@
     padding: 15px 0;
     transition: opacity 0.2s;
   }
-  .menu a:hover { opacity: 0.7; }
+  @media (hover: hover) and (pointer: fine) {
+    .menu a:hover { opacity: 0.7; }
+  }
   .menu a:focus-visible,
   .cta:focus-visible,
   .burger:focus-visible {
@@ -550,22 +552,24 @@
     background: rgba(255, 255, 255, 0.1);
     transition: height 0.35s cubic-bezier(0.33, 0, 0.2, 1);
   }
-  .cta:hover::before, .request__submit:hover::before,
-  .clients__cta:hover::before, .final-cta__submit:hover::before {
-    height: 100%;
-  }
   .btn-label,
   .cta svg, .request__submit svg,
   .clients__cta svg, .final-cta__submit svg {
     transition: transform 0.3s ease;
   }
-  .cta:hover .btn-label, .request__submit:hover .btn-label,
-  .clients__cta:hover .btn-label, .final-cta__submit:hover .btn-label {
-    transform: translateX(6px);
-  }
-  .cta:hover svg, .request__submit:hover svg,
-  .clients__cta:hover svg, .final-cta__submit:hover svg {
-    transform: translateX(-6px);
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover::before, .request__submit:hover::before,
+    .clients__cta:hover::before, .final-cta__submit:hover::before {
+      height: 100%;
+    }
+    .cta:hover .btn-label, .request__submit:hover .btn-label,
+    .clients__cta:hover .btn-label, .final-cta__submit:hover .btn-label {
+      transform: translateX(6px);
+    }
+    .cta:hover svg, .request__submit:hover svg,
+    .clients__cta:hover svg, .final-cta__submit:hover svg {
+      transform: translateX(-6px);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .cta::before, .request__submit::before,
@@ -620,21 +624,24 @@
     white-space: nowrap;
     border: 0;
   }
-  html.reveal-ready [data-reveal],
-  .lead-modal.modal-reveal-ready [data-modal-reveal] {
+  html.reveal-ready [data-reveal]:not(.is-reveal-complete),
+  .lead-modal.modal-reveal-ready [data-modal-reveal]:not(.is-reveal-complete) {
     opacity: 0;
-    transform: translate3d(0, var(--reveal-distance), 0);
-    transition: opacity var(--reveal-duration) var(--reveal-ease), transform var(--reveal-duration) var(--reveal-ease);
+    translate: 0 var(--reveal-distance);
+    transition: opacity var(--reveal-duration) var(--reveal-ease), translate var(--reveal-duration) var(--reveal-ease);
   }
-  html.reveal-ready [data-reveal].is-revealed,
-  .lead-modal.modal-reveal-ready [data-modal-reveal].is-revealed {
+  html.reveal-ready [data-reveal].is-revealed:not(.is-reveal-complete),
+  .lead-modal.modal-reveal-ready [data-modal-reveal].is-revealed:not(.is-reveal-complete) {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    translate: 0 0;
   }
   @media (max-width: 768px) {
-    html.reveal-ready [data-reveal],
-    .lead-modal.modal-reveal-ready [data-modal-reveal] {
-      transform: translate3d(0, var(--reveal-mobile-distance), 0);
+    html.reveal-ready [data-reveal]:not(.is-revealed):not(.is-reveal-complete),
+    .lead-modal.modal-reveal-ready [data-modal-reveal]:not(.is-revealed):not(.is-reveal-complete) {
+      translate: 0 var(--reveal-mobile-distance);
+    }
+    html.reveal-ready [data-reveal]:not(.is-reveal-complete),
+    .lead-modal.modal-reveal-ready [data-modal-reveal]:not(.is-reveal-complete) {
       transition-duration: var(--reveal-mobile-duration);
     }
   }
@@ -642,7 +649,7 @@
     html.reveal-ready [data-reveal],
     .lead-modal.modal-reveal-ready [data-modal-reveal] {
       opacity: 1;
-      transform: none;
+      translate: none;
       transition: none;
     }
   }
@@ -1385,7 +1392,9 @@
     color: var(--white);
     transition: opacity .2s;
   }
-  a.contacts__value:hover { opacity: .7; }
+  @media (hover: hover) and (pointer: fine) {
+    a.contacts__value:hover { opacity: .7; }
+  }
 
   /* низ: два столбца (директор | вакансия) с линией-рамкой и засечками */
   .contacts__bottom {
@@ -1421,7 +1430,9 @@
     color: rgba(255, 255, 255, 0.5);
     transition: color .2s;
   }
-  .contacts__phone:hover { color: var(--white); }
+  @media (hover: hover) and (pointer: fine) {
+    .contacts__phone:hover { color: var(--white); }
+  }
   .contacts__vacancy {
     display: inline-flex;
     align-items: baseline;
@@ -1433,7 +1444,9 @@
     transition: opacity .2s;
   }
   .contacts__vacancy > span { font-size: 20px; }
-  .contacts__vacancy:hover { opacity: .7; }
+  @media (hover: hover) and (pointer: fine) {
+    .contacts__vacancy:hover { opacity: .7; }
+  }
   @media (max-width: 1100px) and (min-width: 769px) {
 
     .request__card {
@@ -1579,11 +1592,12 @@
       background: rgba(10, 10, 10, 0.96);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
+      transition: opacity 0.25s, visibility 0s linear 0.25s;
     }
     .nav-open .menu {
       opacity: 1;
       pointer-events: auto;
+      transition-delay: 0s;
     }
     .menu a {
       font-size: 18px;
@@ -2718,6 +2732,28 @@
       inset: auto;
     }
   }
+  /* Мобильные контакты: у каждой колонки своя рамка, подпись внутри неё.
+     Десктопная линия с тремя засечками на телефоне превращалась в пустую рамку над подписью. */
+  @media (max-width: 768px) {
+    .contacts__bottom { border-top: 0; padding-top: 0; }
+    .contacts__tick { display: none; }
+    .contacts__col {
+      position: relative;
+      border-top: 1px solid var(--line);
+    }
+    .contacts__col::before,
+    .contacts__col::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 30px;
+      background: var(--line);
+    }
+    .contacts__col::before { left: 0; }
+    .contacts__col::after { right: 0; }
+    .contacts__col .section-label { padding: 9px 16px 0; margin-bottom: 24px; }
+  }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -3211,6 +3247,7 @@
         pulseNormalize: 1,
         touchpadSupport: true
       });
+      window.SmoothScroll.init?.();
     };
     configureSmoothScroll();
     motionQuery.addEventListener('change', configureSmoothScroll);
@@ -3246,8 +3283,10 @@
       burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
       menu.inert = mobileQuery.matches && !open;
       if (open) {
+        // Завершаем reveal шапки до открытия вложенного fixed-меню.
+        burger.closest('[data-reveal]')?.classList.add('is-revealed', 'is-reveal-complete');
         isolateControls([menu, burger]);
-        menuLinks[0].focus();
+        menuLinks[0].focus({ preventScroll: true });
       } else if (returnFocus && mobileQuery.matches && (wasOpen || menu.contains(document.activeElement))) {
         burger.focus();
       }
@@ -3289,6 +3328,17 @@
     };
     window.addEventListener('wheel', stopNavScroll, { passive: true });
     window.addEventListener('touchstart', stopNavScroll, { passive: true });
+    const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar']);
+    window.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (target instanceof Element && (target.closest('input, select, textarea') || target.isContentEditable)) return;
+      if ((event.key === ' ' || event.key === 'Spacebar') && target instanceof Element && target.closest('button, [role="button"]')) return;
+      if (scrollKeys.has(event.key)) stopNavScroll();
+    }, { capture: true });
+    motionQuery.addEventListener('change', event => {
+      if (event.matches) stopNavScroll();
+    });
 
     menuLinks.forEach(link => link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -3345,22 +3395,59 @@
 
     const syncPhonePrefix = () => { countryCode.hidden = leadPhone.value.trim().startsWith('+'); };
     leadPhone.addEventListener('input', syncPhonePrefix);
+    const modalRevealTargets = [...leadModal.querySelectorAll('[data-modal-reveal]')];
+    let modalRevealFrame = 0;
+    let modalFocusFrame = 0;
+    const modalRevealTimers = new Set();
+    const cancelModalReveal = () => {
+      cancelAnimationFrame(modalRevealFrame);
+      cancelAnimationFrame(modalFocusFrame);
+      modalRevealFrame = 0;
+      modalFocusFrame = 0;
+      modalRevealTimers.forEach(clearTimeout);
+      modalRevealTimers.clear();
+    };
+    const focusVisibleName = () => {
+      modalFocusFrame = 0;
+      if (leadModal.hidden || document.activeElement !== leadModal) return;
+      if (getComputedStyle(leadName).opacity === '0') {
+        modalFocusFrame = requestAnimationFrame(focusVisibleName);
+        return;
+      }
+      leadName.focus({ preventScroll: true });
+    };
     const revealModalForm = () => {
-      const targets = [...leadModal.querySelectorAll('[data-modal-reveal]')];
+      cancelModalReveal();
       if (motionQuery.matches) {
         leadModal.classList.remove('modal-reveal-ready');
+        modalRevealTargets.forEach(target => target.classList.add('is-revealed', 'is-reveal-complete'));
         return;
       }
 
-      targets.forEach(target => target.classList.remove('is-revealed'));
+      modalRevealTargets.forEach(target => target.classList.remove('is-revealed', 'is-reveal-complete'));
       leadModal.classList.add('modal-reveal-ready');
-      requestAnimationFrame(() => {
-        targets.forEach(target => {
+      // Фиксируем начальное состояние перед новой последовательностью.
+      void leadModal.offsetHeight;
+      modalRevealFrame = requestAnimationFrame(() => {
+        modalRevealFrame = 0;
+        modalRevealTargets.forEach(target => {
           const delay = Number(target.dataset.revealDelay) || 0;
-          window.setTimeout(() => target.classList.add('is-revealed'), delay);
+          const timer = window.setTimeout(() => {
+            modalRevealTimers.delete(timer);
+            target.classList.add('is-revealed');
+            if (target === leadName) focusVisibleName();
+          }, delay);
+          modalRevealTimers.add(timer);
         });
       });
     };
+    motionQuery.addEventListener('change', event => {
+      if (!event.matches) return;
+      cancelModalReveal();
+      leadModal.classList.remove('modal-reveal-ready');
+      modalRevealTargets.forEach(target => target.classList.add('is-revealed', 'is-reveal-complete'));
+      focusVisibleName();
+    });
     const openLeadModal = (intent = 'consultation') => {
       leadLastFocus = document.activeElement;
       if (document.body.classList.contains('nav-open')) setNavOpen(false, false);
@@ -3378,11 +3465,12 @@
       revealModalForm();
       document.body.classList.add('modal-open');
       isolateControls([leadModal]);
-      leadName.focus({ preventScroll: true });
+      (motionQuery.matches ? leadName : leadModal).focus({ preventScroll: true });
       leadModal.querySelector('.lead-modal__card').scrollTop = 0;
     };
     const closeLeadModal = () => {
       closeCountryList();
+      cancelModalReveal();
       leadModal.classList.remove('modal-reveal-ready');
       leadModal.hidden = true;
       leadModal.setAttribute('aria-hidden', 'true');
@@ -3592,28 +3680,48 @@
     const root = document.documentElement;
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const targets = [...document.querySelectorAll('[data-reveal]')];
+    const timers = new Map();
     let observer;
+    let edgeFrame = 0;
+
+    // После reveal возвращаем исходные hover-переходы и убираем containing block.
+    document.addEventListener('transitionend', event => {
+      const target = event.target;
+      if (event.propertyName === 'translate' && target instanceof Element &&
+          target.matches('[data-reveal], [data-modal-reveal]') && target.classList.contains('is-revealed')) {
+        target.classList.add('is-reveal-complete');
+      }
+    });
+
+    const enter = target => {
+      if (target.classList.contains('is-revealed')) return;
+      target.classList.add('is-revealed');
+      target.dispatchEvent(new Event('reveal:entered'));
+    };
 
     const reveal = target => {
       if (target.dataset.revealed) return;
       target.dataset.revealed = 'true';
+      observer?.unobserve(target);
       const delay = Number(target.dataset.revealDelay) || 0;
 
-      window.setTimeout(() => {
-        target.classList.add('is-revealed');
-        target.dispatchEvent(new Event('reveal:entered'));
-      }, delay);
+      timers.set(target, window.setTimeout(() => {
+        timers.delete(target);
+        enter(target);
+      }, delay));
     };
 
     const revealImmediately = () => {
+      observer?.disconnect();
+      timers.forEach(clearTimeout);
+      timers.clear();
       root.classList.remove('reveal-ready');
-      targets.forEach(reveal);
+      targets.forEach(target => {
+        target.dataset.revealed = 'true';
+        target.classList.add('is-reveal-complete');
+        enter(target);
+      });
     };
-
-    if (motionQuery.matches) {
-      revealImmediately();
-      return;
-    }
 
     if (!('IntersectionObserver' in window)) {
       revealImmediately();
@@ -3624,86 +3732,161 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         reveal(entry.target);
-        observer.unobserve(entry.target);
       });
     }, {
       rootMargin: '0px 0px -12% 0px',
       threshold: 0.01
     });
 
-    targets.forEach(target => observer.observe(target));
-    motionQuery.addEventListener('change', event => {
-      if (!event.matches) return;
-      observer.disconnect();
-      revealImmediately();
-    }, { once: true });
+    const revealViewportEdges = () => {
+      edgeFrame = 0;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      targets.forEach(target => {
+        if (target.dataset.revealed || (!atEnd && !target.closest('.hero'))) return;
+        const rect = target.getBoundingClientRect();
+        // Хиро запускается в видимой части первого экрана; в конце страницы
+        // учитываем весь viewport, чтобы rootMargin не скрывал последние элементы.
+        if (rect.top < window.innerHeight && rect.bottom > 0) reveal(target);
+      });
+    };
+    const queueEdgeCheck = () => {
+      if (!edgeFrame) edgeFrame = requestAnimationFrame(revealViewportEdges);
+    };
+    window.addEventListener('scroll', queueEdgeCheck, { passive: true });
+    window.addEventListener('resize', queueEdgeCheck);
+
+    const configureReveal = () => {
+      if (motionQuery.matches) {
+        revealImmediately();
+        return;
+      }
+      root.classList.add('reveal-ready');
+      targets.filter(target => !target.dataset.revealed).forEach(target => observer.observe(target));
+      revealViewportEdges();
+    };
+    configureReveal();
+    motionQuery.addEventListener('change', configureReveal);
   })();
 </script>
 
 <script>
   (() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!('IntersectionObserver' in window)) return;
     const typingDelay = 90;
     const deletingDelay = 55;
     const fullTextPause = 1200;
     const emptyTextPause = 400;
+    const controllers = new Map();
 
-    const startTypewriter = label => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (label.dataset.typewriterStarted) return;
+    const createTypewriter = label => {
       const fullText = label.textContent.trim();
       if (!fullText) return;
-
       const characters = Array.from(fullText);
-      const animatedText = document.createElement('span');
-      const fallbackText = document.createElement('span');
+      const revealTarget = label.closest('[data-reveal]');
+      let ready = !revealTarget || revealTarget.classList.contains('is-revealed');
+      let visible = false;
+      let animatedText;
       let index = 0;
       let isDeleting = false;
+      let timer = 0;
+      let deadline = 0;
+      let remaining = 0;
 
-      label.dataset.label = fullText;
-      label.dataset.typewriterStarted = 'true';
-      label.classList.add('section-label--typing');
-      animatedText.className = 'section-label__text';
-      animatedText.setAttribute('aria-hidden', 'true');
-      fallbackText.className = 'section-label__fallback';
-      fallbackText.textContent = fullText;
-      label.replaceChildren(animatedText, fallbackText);
+      const canAnimate = () => ready && visible && !motionQuery.matches && document.visibilityState !== 'hidden';
+      const pause = () => {
+        if (!timer) return;
+        clearTimeout(timer);
+        timer = 0;
+        remaining = Math.max(0, deadline - performance.now());
+      };
+      const schedule = delay => {
+        remaining = delay;
+        deadline = performance.now() + delay;
+        timer = window.setTimeout(() => {
+          timer = 0;
+          remaining = 0;
+          animate();
+        }, delay);
+      };
+
+      const initialize = () => {
+        animatedText = document.createElement('span');
+        const fallbackText = document.createElement('span');
+        label.dataset.label = fullText;
+        label.dataset.typewriterStarted = 'true';
+        label.classList.add('section-label--typing');
+        animatedText.className = 'section-label__text';
+        animatedText.setAttribute('aria-hidden', 'true');
+        fallbackText.className = 'section-label__fallback';
+        fallbackText.textContent = fullText;
+        label.replaceChildren(animatedText, fallbackText);
+      };
 
       const animate = () => {
+        if (!canAnimate()) return;
         animatedText.textContent = characters.slice(0, index).join('');
 
         if (!isDeleting && index < characters.length) {
           index += 1;
-          window.setTimeout(animate, typingDelay);
+          schedule(typingDelay);
           return;
         }
         if (!isDeleting) {
           isDeleting = true;
-          window.setTimeout(animate, fullTextPause);
+          schedule(fullTextPause);
           return;
         }
         if (index > 0) {
           index -= 1;
-          window.setTimeout(animate, deletingDelay);
+          schedule(deletingDelay);
           return;
         }
 
         isDeleting = false;
-        window.setTimeout(animate, emptyTextPause);
+        schedule(emptyTextPause);
       };
 
-      animate();
+      const update = () => {
+        if (!canAnimate()) {
+          pause();
+          if (motionQuery.matches && animatedText && animatedText.textContent !== fullText) {
+            animatedText.textContent = fullText;
+          }
+          return;
+        }
+        if (!animatedText) initialize();
+        if (!timer) {
+          if (remaining > 0) schedule(remaining);
+          else animate();
+        }
+      };
+
+      if (!ready) {
+        revealTarget.addEventListener('reveal:entered', () => {
+          ready = true;
+          update();
+        }, { once: true });
+      }
+      controllers.set(label, {
+        update,
+        setVisible: value => {
+          visible = value;
+          update();
+        }
+      });
     };
 
-    document.querySelectorAll('.section-label').forEach(label => {
-      const revealTarget = label.closest('[data-reveal]');
-      if (revealTarget && !revealTarget.classList.contains('is-revealed')) {
-        revealTarget.addEventListener('reveal:entered', () => startTypewriter(label), { once: true });
-      } else {
-        startTypewriter(label);
-      }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => controllers.get(entry.target)?.setVisible(entry.isIntersecting));
     });
+    document.querySelectorAll('.section-label').forEach(label => {
+      createTypewriter(label);
+      observer.observe(label);
+    });
+    const updateAll = () => controllers.forEach(controller => controller.update());
+    motionQuery.addEventListener('change', updateAll);
+    document.addEventListener('visibilitychange', updateAll);
   })();
 </script>
 
@@ -3773,6 +3956,15 @@
         animationFrame = requestAnimationFrame(animate);
       }
     };
+    motionQuery.addEventListener('change', event => {
+      if (!event.matches) return;
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      cursor.x = cursor.targetX;
+      cursor.y = cursor.targetY;
+      outline.style.setProperty('--cursor-x', `${cursor.x}px`);
+      outline.style.setProperty('--cursor-y', `${cursor.y}px`);
+    });
 
     window.addEventListener("pointermove", event => {
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
