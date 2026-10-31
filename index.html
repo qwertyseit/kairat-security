@@ -3881,6 +3881,7 @@
       entries.forEach(entry => controllers.get(entry.target)?.setVisible(entry.isIntersecting));
     });
     document.querySelectorAll('.section-label').forEach(label => {
+      if (label.closest('#contacts')) return;
       createTypewriter(label);
       observer.observe(label);
     });
