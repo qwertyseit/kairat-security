@@ -12,9 +12,10 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#101010">
-<link rel="preload" as="font" href="/fonts/DrukCyr-Medium.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/fonts/DrukCyr-Medium.subset.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/fonts/SF-Pro-Display-Regular.subset.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/hero.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-mobile-828.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <meta property="og:site_name" content="Kairat Security">
 <meta property="og:title" content="Охранная компания в Алматы — Kairat Security">
 <meta property="og:description" content="Охрана объектов в Алматы и по Казахстану с 2016 года. Постовая и пультовая охрана, видеонаблюдение, ГБР. Обсудим ваш объект и рассчитаем стоимость.">
@@ -159,14 +160,15 @@
 
   ШРИФТЫ: Druk Cyr (заголовки) и SF Pro Display (текст) — локально в fonts/.
   Файла Bebas Neue Pro из макета нет; для крупных цифр используется Bebas Neue.
-  Google Fonts загружает Bebas Neue и PT Mono, а также Oswald и Inter как фолбэки.
+  Bebas Neue и PT Mono (OFL) тоже лежат локально в fonts/ — без запроса к Google Fonts,
+  который блокировал отрисовку. *.subset.woff2 — Druk Cyr и SF Pro, урезанные до
+  латиницы + кириллицы (включая казахские буквы), ₸ и №; полные .woff/.ttf — фолбэк.
+  Картинки на странице — облегчённые копии (*-sm.webp, *-opt.webp, logo-mark.webp и т.п.);
+  исходники рядом. Меняешь картинку — давай новое имя файла: assets/ кешируется надолго.
   @font-face для Bebas Neue Pro добавлять только вместе с реальным файлом шрифта.
   ═══════════════════════════════════════════════════════════════
 -->
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&family=PT+Mono&display=swap" rel="stylesheet">
 
 <style>
   /* ── Шрифты ──────────────────────────────────────────────── */
@@ -174,7 +176,7 @@
      Браузер сам возьмёт тот формат, который найдёт: woff2 / otf / ttf. */
   @font-face {
     font-family: "Druk Cyr";
-    src: url("fonts/DrukCyr-Medium.woff2") format("woff2"),
+    src: url("fonts/DrukCyr-Medium.subset.woff2") format("woff2"),
          url("fonts/DrukCyr-Medium.woff") format("woff"),
          url("fonts/DrukCyr-Medium.ttf") format("truetype");
     font-weight: 500;
@@ -182,7 +184,7 @@
   }
   @font-face {
     font-family: "Druk Cyr";
-    src: url("fonts/DrukCyr-Bold.woff2") format("woff2"),
+    src: url("fonts/DrukCyr-Bold.subset.woff2") format("woff2"),
          url("fonts/DrukCyr-Bold.woff") format("woff"),
          url("fonts/DrukCyr-Bold.ttf") format("truetype");
     font-weight: 700;
@@ -190,31 +192,51 @@
   }
   @font-face {
     font-family: "SF Pro Display";
-    src: url("fonts/SF-Pro-Display-Regular.woff2") format("woff2"),
+    src: url("fonts/SF-Pro-Display-Regular.subset.woff2") format("woff2"),
          url("fonts/SF-Pro-Display-Regular.woff") format("woff");
     font-weight: 400;
     font-display: swap;
   }
   @font-face {
     font-family: "SF Pro Display";
-    src: url("fonts/SF-Pro-Display-Medium.woff2") format("woff2"),
+    src: url("fonts/SF-Pro-Display-Medium.subset.woff2") format("woff2"),
          url("fonts/SF-Pro-Display-Medium.woff") format("woff");
     font-weight: 500;
     font-display: swap;
   }
   @font-face {
     font-family: "SF Pro Display";
-    src: url("fonts/SF-Pro-Display-Semibold.woff2") format("woff2"),
+    src: url("fonts/SF-Pro-Display-Semibold.subset.woff2") format("woff2"),
          url("fonts/SF-Pro-Display-Semibold.woff") format("woff");
     font-weight: 600;
     font-display: swap;
   }
   @font-face {
     font-family: "SF Pro Display";
-    src: url("fonts/SF-Pro-Display-Bold.woff2") format("woff2"),
+    src: url("fonts/SF-Pro-Display-Bold.subset.woff2") format("woff2"),
          url("fonts/SF-Pro-Display-Bold.woff") format("woff");
     font-weight: 700;
     font-display: swap;
+  }
+  @font-face {
+    font-family: "Bebas Neue";
+    src: url("fonts/BebasNeue-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "PT Mono";
+    src: url("fonts/PTMono-cyrillic.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: "PT Mono";
+    src: url("fonts/PTMono-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F;
   }
   :root {
     --font-display: "Druk Cyr", "Oswald", sans-serif;
@@ -624,6 +646,22 @@
     white-space: nowrap;
     border: 0;
   }
+  /* Хиро появляется на CSS-анимации сразу с первой отрисовки. Раньше он ждал скрипт
+     в конце страницы + задержку, и на мобилке LCP уезжал к 5–6 с. Без fill-mode "forwards":
+     после анимации translate снимается и не создаёт containing block для fixed-меню. */
+  @keyframes hero-reveal {
+    from { opacity: 0; translate: 0 var(--reveal-distance); }
+  }
+  html.reveal-ready [data-hero-reveal] {
+    animation: hero-reveal var(--reveal-duration) var(--reveal-ease) var(--hero-reveal-delay, 0ms) backwards;
+  }
+  /* Заголовок и подзаголовок — только выезд без затухания: Chrome засчитывает LCP
+     лишь когда fade закончится, и PageSpeed на мобилке терял на этом ~3 с. */
+  @keyframes hero-rise {
+    from { translate: 0 var(--reveal-distance); }
+  }
+  html.reveal-ready [data-hero-reveal="rise"] { animation-name: hero-rise; }
+  html.reveal-ready [data-hero-reveal].is-reveal-complete { animation: none; }
   html.reveal-ready [data-reveal]:not(.is-reveal-complete),
   .lead-modal.modal-reveal-ready [data-modal-reveal]:not(.is-reveal-complete) {
     opacity: 0;
@@ -643,6 +681,10 @@
     html.reveal-ready [data-reveal]:not(.is-reveal-complete),
     .lead-modal.modal-reveal-ready [data-modal-reveal]:not(.is-reveal-complete) {
       transition-duration: var(--reveal-mobile-duration);
+    }
+    html.reveal-ready [data-hero-reveal] {
+      --reveal-distance: var(--reveal-mobile-distance);
+      animation-duration: var(--reveal-mobile-duration);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -2019,7 +2061,7 @@
     .hero {
       min-height: 680px;
       min-height: max(680px, 100svh);
-      background-image: url("assets/hero-mobile.webp");
+      background-image: url("assets/hero-mobile-828.webp");
       background-size: cover;
       background-repeat: no-repeat;
       background-position: left center;
@@ -2760,8 +2802,19 @@
   (function(m,e,t,r,i,k,a){
     m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    // tag.js грузим по первому действию посетителя (скролл, касание, движение мыши, клавиша)
+    // или через 10 с, если он просто читает. Так Метрика не отнимает CPU у первого экрана
+    // (PageSpeed: TBT). Вызовы ym() до этого копятся в очереди, время старта визита (m[i].l)
+    // берётся настоящее. Минус: не попадут визиты короче 10 с совсем без действий.
+    var events = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
+    var inject = function () {
+      events.forEach(function (ev) { m.removeEventListener(ev, inject); });
+      clearTimeout(timer);
+      for (var j = 0; j < e.scripts.length; j++) {if (e.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    };
+    events.forEach(function (ev) { m.addEventListener(ev, inject, { passive: true }); });
+    var timer = setTimeout(inject, 10000);
   })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=113947796', 'ym');
 
   ym(113947796, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
@@ -2777,10 +2830,10 @@
 <main id="main-content">
 <section class="hero">
 
-  <header class="topbar" data-reveal data-reveal-delay="0">
+  <header class="topbar" data-hero-reveal style="--hero-reveal-delay: 0ms">
     <div class="topbar__inner">
       <a class="logo" href="#top" aria-label="Kairat Security — на главную">
-        <img width="175" height="176" class="logo__mark" src="assets/logo.webp" alt="">
+        <img width="96" height="97" class="logo__mark" src="assets/logo-mark.webp" alt="">
         <img width="92" height="26" class="logo__word" src="assets/wordmark.svg" alt="Kairat Security">
       </a>
 
@@ -2802,12 +2855,12 @@
   </header>
 
   <div class="hero__content">
-    <h1 class="hero__title" data-reveal data-reveal-delay="130">Охранная компания в&nbsp;Алматы</h1>
+    <h1 class="hero__title" data-hero-reveal="rise" style="--hero-reveal-delay: 130ms">Охранная компания в&nbsp;Алматы</h1>
 
     <div class="hero__aside">
-      <p class="hero__text" data-reveal data-reveal-delay="260">Kairat Security&nbsp;— физическая и&nbsp;пультовая охрана, видеонаблюдение и&nbsp;выезд ГБР. Работаем по&nbsp;Казахстану с&nbsp;2016&nbsp;года</p>
+      <p class="hero__text" data-hero-reveal="rise" style="--hero-reveal-delay: 260ms">Kairat Security&nbsp;— физическая и&nbsp;пультовая охрана, видеонаблюдение и&nbsp;выезд ГБР. Работаем по&nbsp;Казахстану с&nbsp;2016&nbsp;года</p>
 
-      <a class="cta" href="#contacts" data-reveal data-reveal-delay="380">
+      <a class="cta" href="#contacts" data-hero-reveal style="--hero-reveal-delay: 380ms">
         <span class="btn-label">Обсудить охрану</span>
         <svg viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0 7H16M16 7L10 1M16 7L10 13" stroke="white" stroke-width="1"/>
@@ -2829,7 +2882,7 @@
 
     <article class="services__row" data-reveal data-reveal-delay="220">
       <div class="services__lead">
-        <img width="600" height="335" loading="lazy" decoding="async" class="services__img" src="assets/service-physical.webp" alt="Сотрудник физической охраны на объекте">
+        <img width="264" height="147" loading="lazy" decoding="async" class="services__img" src="assets/service-physical-sm.webp" alt="Сотрудник физической охраны на объекте">
         <h3 class="services__name">Физическая охрана</h3>
       </div>
       <p class="services__desc">Постовая охрана и&nbsp;контроль доступа: защита объекта от&nbsp;посторонних</p>
@@ -2837,7 +2890,7 @@
 
     <article class="services__row" data-reveal data-reveal-delay="300">
       <div class="services__lead">
-        <img width="600" height="335" loading="lazy" decoding="async" class="services__img" src="assets/service-technical.webp" alt="Монтаж оборудования системы безопасности">
+        <img width="264" height="147" loading="lazy" decoding="async" class="services__img" src="assets/service-technical-sm.webp" alt="Монтаж оборудования системы безопасности">
         <h3 class="services__name">Техническая охрана</h3>
       </div>
       <p class="services__desc">Проектируем и&nbsp;монтируем видеонаблюдение, сигнализацию и&nbsp;контроль доступа под&nbsp;задачи&nbsp;объекта</p>
@@ -2845,7 +2898,7 @@
 
     <article class="services__row" data-reveal data-reveal-delay="380">
       <div class="services__lead">
-        <img width="600" height="335" loading="lazy" decoding="async" class="services__img" src="assets/service-gbr.webp" alt="Группа быстрого реагирования Kairat Security">
+        <img width="264" height="147" loading="lazy" decoding="async" class="services__img" src="assets/service-gbr-sm.webp" alt="Группа быстрого реагирования Kairat Security">
         <h3 class="services__name">Пультовая охрана (ГБР)</h3>
       </div>
       <p class="services__desc">Круглосуточный мониторинг сигнализации и&nbsp;выезд группы быстрого реагирования при&nbsp;тревоге на&nbsp;объекте</p>
@@ -2853,7 +2906,7 @@
 
     <article class="services__row" data-reveal data-reveal-delay="460">
       <div class="services__lead">
-        <img width="600" height="335" loading="lazy" decoding="async" class="services__img" src="assets/service-cargo.webp" alt="Охранное сопровождение груза">
+        <img width="264" height="147" loading="lazy" decoding="async" class="services__img" src="assets/service-cargo-sm.webp" alt="Охранное сопровождение груза">
         <h3 class="services__name">Сопровождение грузов</h3>
       </div>
       <p class="services__desc">Сопровождаем грузы по&nbsp;согласованному маршруту, защищая их&nbsp;при&nbsp;перевозке</p>
@@ -2861,7 +2914,7 @@
 
     <article class="services__row" data-reveal data-reveal-delay="540">
       <div class="services__lead">
-        <img width="600" height="335" loading="lazy" decoding="async" class="services__img" src="assets/service-antispy.webp" alt="Проверка помещения на устройства прослушивания">
+        <img width="264" height="147" loading="lazy" decoding="async" class="services__img" src="assets/service-antispy-sm.webp" alt="Проверка помещения на устройства прослушивания">
         <h3 class="services__name">Антишпионская проверка помещений и&nbsp;транспорта</h3>
       </div>
       <p class="services__desc">Проверяем помещения и&nbsp;транспорт на&nbsp;скрытые устройства, чтобы выявить риски утечки конфиденциальной информации</p>
@@ -2869,7 +2922,7 @@
 
     <article class="services__row" data-reveal data-reveal-delay="620">
       <div class="services__lead">
-        <img width="600" height="335" loading="lazy" decoding="async" class="services__img" src="assets/service-bodyguard.webp" alt="Телохранитель сопровождает клиента">
+        <img width="264" height="147" loading="lazy" decoding="async" class="services__img" src="assets/service-bodyguard-sm.webp" alt="Телохранитель сопровождает клиента">
         <h3 class="services__name">Услуги телохранителей</h3>
       </div>
       <p class="services__desc">Личная охрана и&nbsp;сопровождение с&nbsp;учётом вашего маршрута, графика и&nbsp;требований</p>
@@ -2922,7 +2975,7 @@
 
 <section class="geography" id="geography">
 
-  <img width="2162" height="1244" loading="lazy" decoding="async" class="geography__map" src="assets/geography-map.png" alt="">
+  <img width="1400" height="806" loading="lazy" decoding="async" class="geography__map" src="assets/geography-map.webp" alt="">
 
   <p class="section-label geography__label" data-reveal data-reveal-delay="0">[ География ]</p>
   <h2 class="geography__title" data-reveal data-reveal-delay="120">Работаем по&nbsp;всему Казахстану</h2>
@@ -2980,8 +3033,8 @@
 <section class="clients" id="clients">
 
   <picture class="clients__bg" aria-hidden="true">
-    <source media="(max-width: 768px)" srcset="assets/clients-bg-mobile.webp" type="image/webp">
-    <img width="1589" height="989" loading="lazy" decoding="async" src="assets/clients-bg-desktop-cropped.webp" alt="">
+    <source media="(max-width: 768px)" srcset="assets/clients-bg-mobile-opt.webp" type="image/webp">
+    <img width="1589" height="989" loading="lazy" decoding="async" src="assets/clients-bg-desktop-opt.webp" alt="">
   </picture>
 
   <div class="clients__inner">
@@ -3000,34 +3053,34 @@
 
     <div class="clients__logos" aria-label="Клиенты Kairat Security">
       <div class="clients__logo-card clients__logo-card--nomad" data-reveal data-reveal-delay="360">
-        <img width="2446" height="190" loading="lazy" decoding="async" class="clients__logo clients__logo--nomad" src="assets/client-logo-nomadcar.png" alt="Nomadcar">
+        <img width="360" height="28" loading="lazy" decoding="async" class="clients__logo clients__logo--nomad" src="assets/client-logo-nomadcar.webp" alt="Nomadcar">
       </div>
       <div class="clients__logo-card clients__logo-card--sultan" data-reveal data-reveal-delay="430">
-        <img width="500" height="500" loading="lazy" decoding="async" class="clients__logo clients__logo--sultan" src="assets/client-logo-sultan.png" alt="Sultan">
+        <img width="360" height="360" loading="lazy" decoding="async" class="clients__logo clients__logo--sultan" src="assets/client-logo-sultan.webp" alt="Sultan">
       </div>
       <div class="clients__logo-card clients__logo-card--round" data-reveal data-reveal-delay="500">
-        <img width="1080" height="1105" loading="lazy" decoding="async" class="clients__logo clients__logo--round" src="assets/client-logo-round.png" alt="Клиент Kairat Security">
+        <img width="264" height="270" loading="lazy" decoding="async" class="clients__logo clients__logo--round" src="assets/client-logo-round.webp" alt="Клиент Kairat Security">
       </div>
       <div class="clients__logo-card clients__logo-card--luxcar" data-reveal data-reveal-delay="570">
-        <img width="645" height="665" loading="lazy" decoding="async" class="clients__logo clients__logo--luxcar" src="assets/client-logo-luxcar.png" alt="Lux Car">
+        <img width="249" height="257" loading="lazy" decoding="async" class="clients__logo clients__logo--luxcar" src="assets/client-logo-luxcar.webp" alt="Lux Car">
       </div>
       <div class="clients__logo-card clients__logo-card--sinomost" data-reveal data-reveal-delay="640">
-        <img width="600" height="302" loading="lazy" decoding="async" class="clients__logo clients__logo--sinomost" src="assets/client-logo-sinomost.png" alt="Sinomost">
+        <img width="360" height="181" loading="lazy" decoding="async" class="clients__logo clients__logo--sinomost" src="assets/client-logo-sinomost.webp" alt="Sinomost">
       </div>
       <div class="clients__logo-card clients__logo-card--xcmg" data-reveal data-reveal-delay="710">
-        <img width="600" height="600" loading="lazy" decoding="async" class="clients__logo clients__logo--xcmg" src="assets/client-logo-xcmg.png" alt="XCMG">
+        <img width="360" height="360" loading="lazy" decoding="async" class="clients__logo clients__logo--xcmg" src="assets/client-logo-xcmg.webp" alt="XCMG">
       </div>
       <div class="clients__logo-card clients__logo-card--samruk" data-reveal data-reveal-delay="780">
-        <img width="1200" height="546" loading="lazy" decoding="async" class="clients__logo clients__logo--samruk" src="assets/client-logo-samruk.png" alt="Samruk Kazyna">
+        <img width="360" height="164" loading="lazy" decoding="async" class="clients__logo clients__logo--samruk" src="assets/client-logo-samruk.webp" alt="Samruk Kazyna">
       </div>
       <div class="clients__logo-card clients__logo-card--ktz" data-reveal data-reveal-delay="850">
-        <img width="432" height="73" loading="lazy" decoding="async" class="clients__logo clients__logo--ktz" src="assets/client-logo-ktz.png" alt="KTZ Express">
+        <img width="360" height="61" loading="lazy" decoding="async" class="clients__logo clients__logo--ktz" src="assets/client-logo-ktz.webp" alt="KTZ Express">
       </div>
       <div class="clients__logo-card clients__logo-card--damu" data-reveal data-reveal-delay="920">
-        <img width="1080" height="1080" loading="lazy" decoding="async" class="clients__logo clients__logo--damu" src="assets/client-logo-damu.png" alt="Damu School">
+        <img width="360" height="360" loading="lazy" decoding="async" class="clients__logo clients__logo--damu" src="assets/client-logo-damu.webp" alt="Damu School">
       </div>
       <div class="clients__logo-card clients__logo-card--kep" data-reveal data-reveal-delay="990">
-        <img width="229" height="93" loading="lazy" decoding="async" class="clients__logo clients__logo--kep" src="assets/client-logo-kep.png" alt="KEP">
+        <img width="229" height="93" loading="lazy" decoding="async" class="clients__logo clients__logo--kep" src="assets/client-logo-kep.webp" alt="KEP">
       </div>
     </div>
 
@@ -3036,13 +3089,13 @@
 
     <div class="clients__letters">
       <a class="clients__letter-link" data-reveal data-reveal-delay="240" href="assets/client-letter-1.webp" target="_blank" rel="noopener" aria-label="Открыть благодарственное письмо КСП «Азат» в новой вкладке">
-        <img width="1400" height="987" loading="lazy" decoding="async" class="clients__letter" src="assets/client-letter-1.webp" alt="Благодарственное письмо КСП «Азат» для Kairat Security">
+        <img width="760" height="536" loading="lazy" decoding="async" class="clients__letter" src="assets/client-letter-1-sm.webp" alt="Благодарственное письмо КСП «Азат» для Kairat Security">
       </a>
       <a class="clients__letter-link" data-reveal data-reveal-delay="330" href="assets/client-letter-2.webp" target="_blank" rel="noopener" aria-label="Открыть благодарственное письмо ТОО «Демалыс и Ко» в новой вкладке">
-        <img width="1400" height="989" loading="lazy" decoding="async" class="clients__letter" src="assets/client-letter-2.webp" alt="Благодарственное письмо ТОО «Демалыс и Ко» для Kairat Security">
+        <img width="760" height="537" loading="lazy" decoding="async" class="clients__letter" src="assets/client-letter-2-sm.webp" alt="Благодарственное письмо ТОО «Демалыс и Ко» для Kairat Security">
       </a>
       <a class="clients__letter-link" data-reveal data-reveal-delay="420" href="assets/client-letter-3.webp" target="_blank" rel="noopener" aria-label="Открыть благодарственное письмо ТОО «КазЭлектроПривод» в новой вкладке">
-        <img width="1400" height="997" loading="lazy" decoding="async" class="clients__letter" src="assets/client-letter-3.webp" alt="Благодарственное письмо ТОО «КазЭлектроПривод» для Kairat Security">
+        <img width="760" height="541" loading="lazy" decoding="async" class="clients__letter" src="assets/client-letter-3-sm.webp" alt="Благодарственное письмо ТОО «КазЭлектроПривод» для Kairat Security">
       </a>
     </div>
   </div>
@@ -3284,7 +3337,7 @@
       menu.inert = mobileQuery.matches && !open;
       if (open) {
         // Завершаем reveal шапки до открытия вложенного fixed-меню.
-        burger.closest('[data-reveal]')?.classList.add('is-revealed', 'is-reveal-complete');
+        burger.closest('[data-reveal], [data-hero-reveal]')?.classList.add('is-revealed', 'is-reveal-complete');
         isolateControls([menu, burger]);
         menuLinks[0].focus({ preventScroll: true });
       } else if (returnFocus && mobileQuery.matches && (wasOpen || menu.contains(document.activeElement))) {

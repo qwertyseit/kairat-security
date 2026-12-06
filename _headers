@@ -1,0 +1,8 @@
+# Cloudflare Pages: кеш статики.
+# Шрифты не меняются — год. Картинки и скрипты — 30 дней; если меняешь файл в assets/,
+# давай ему новое имя (например hero-v2.webp), иначе вернувшиеся посетители увидят старый до 30 дней.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
