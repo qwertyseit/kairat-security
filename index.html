@@ -8,8 +8,9 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="google-site-verification" content="j7VKvKe1hWFsjwHYCRKcpJh0o6-fTvFZNWppdHEXSQ4">
 <link rel="canonical" href="https://kairatsecurity.kz/">
-<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icon-k.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-k.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#101010">
 <link rel="preload" as="font" href="/fonts/DrukCyr-Medium.subset.woff2" type="font/woff2" crossorigin>
@@ -48,9 +49,9 @@
       "url": "https://kairatsecurity.kz/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://kairatsecurity.kz/assets/logo.webp",
-        "width": 175,
-        "height": 176
+        "url": "https://kairatsecurity.kz/assets/icon-k-512.png",
+        "width": 512,
+        "height": 512
       },
       "image": "https://kairatsecurity.kz/assets/hero.webp",
       "description": "Охранное агентство «Kairat Security» работает в Алматы и по Казахстану с 2016 года. Физическая и пультовая охрана объектов, видеонаблюдение, сигнализация и выезд ГБР.",
@@ -187,7 +188,7 @@
 <!--
   ═══════════════════════════════════════════════════════════════
   АССЕТЫ: все картинки — локально в assets/ (перенесены с временных ссылок
-  Figma MCP перед деплоем): хиро hero.webp, логотип logo.webp + wordmark.svg,
+  Figma MCP перед деплоем): хиро hero.webp, логотип wordmark-v2.svg (знак K — icon-k.svg),
   услуги service-*.webp, карта geography-map.png, клиенты clients-bg-{desktop,desktop-cropped,mobile}.webp /
   client-logo-*.png / client-letter-*.webp.
 
@@ -196,7 +197,7 @@
   Bebas Neue и PT Mono (OFL) тоже лежат локально в fonts/ — без запроса к Google Fonts,
   который блокировал отрисовку. *.subset.woff2 — Druk Cyr и SF Pro, урезанные до
   латиницы + кириллицы (включая казахские буквы), ₸ и №; полные .woff/.ttf — фолбэк.
-  Картинки на странице — облегчённые копии (*-sm.webp, *-opt.webp, logo-mark.webp и т.п.);
+  Картинки на странице — облегчённые копии (*-sm.webp, *-opt.webp и т.п.);
   исходники рядом. Меняешь картинку — давай новое имя файла: assets/ кешируется надолго.
   @font-face для Bebas Neue Pro добавлять только вместе с реальным файлом шрифта.
   ═══════════════════════════════════════════════════════════════
@@ -452,18 +453,11 @@
   .logo {
     display: flex;
     align-items: center;
-    gap: 14px;
     min-height: 44px;
   }
-  .logo__mark {
-    width: 44px;
-    height: 44px;
-    border-radius: 24px;
-    object-fit: cover;
-  }
   .logo__word {
-    width: 152px;
-    height: 43px;
+    width: 164px;
+    height: auto;
   }
 
   .menu {
@@ -1416,10 +1410,10 @@
   }
   .final-cta__wordmark {
     position: absolute;
-    top: 511px;
+    top: 509px;
     left: 620px;
     width: 380px;
-    height: 107px;
+    height: 111px;
   }
   .final-cta__wordmark img {
     width: 100%;
@@ -1630,7 +1624,7 @@
     .final-cta__wordmark {
       width: 100%;
       height: auto;
-      aspect-ratio: 380 / 107;
+      aspect-ratio: 380 / 111;
     }
   }
 
@@ -1645,18 +1639,6 @@
     .topbar__inner::before {
       display: none;
     }
-    .logo {
-      gap: 10px;
-    }
-    .logo__mark {
-      width: 36px;
-      height: 36px;
-    }
-    .logo__word {
-      width: 92px;
-      height: 26px;
-    }
-
     .menu {
       position: fixed;
       inset: 0;
@@ -1943,7 +1925,7 @@
       width: 100%;
       height: auto;
       margin-top: 64px;
-      aspect-ratio: 380 / 107;
+      aspect-ratio: 380 / 111;
     }
     .contacts {
       padding: 60px var(--pad-side) 0;
@@ -2034,7 +2016,7 @@
     .hero { --hero-pad-x: var(--pad-side); }
     .menu { gap: clamp(20px, 4vw, 48px); }
     .menu a { font-size: 13px; min-height: 44px; }
-    .logo__word { width: 120px; height: 34px; }
+    .logo__word { width: 136px; }
     .topbar__inner::before { display: none; }
     .hero__content { gap: 40px; }
     .hero__title { max-width: 620px; }
@@ -2087,7 +2069,7 @@
     .final-cta__title { grid-column: 1 / -1; width: 100%; max-width: 550px; margin: auto; transform: none; }
     .final-cta__line { display: none; }
     .final-cta__content, .final-cta__form, .final-cta__text { width: 100%; }
-    .final-cta__wordmark { width: 100%; height: auto; aspect-ratio: 380 / 107; }
+    .final-cta__wordmark { width: 100%; height: auto; aspect-ratio: 380 / 111; }
   }
   @media (max-width: 768px) {
     :root { --label: #999999; }
@@ -2101,7 +2083,7 @@
     }
     .topbar { padding-inline: var(--pad-side); }
     .topbar__inner { min-height: 76px; }
-    .logo__word { width: 120px; height: 34px; }
+    .logo__word { width: 136px; }
     .hero__content { padding: 64px var(--pad-side) 40px; row-gap: 32px; }
     .hero__title { font-size: clamp(40px, 10.5vw, 64px); max-width: 560px; }
     .hero__aside { gap: 28px; }
@@ -2866,8 +2848,7 @@
   <header class="topbar" data-hero-reveal style="--hero-reveal-delay: 0ms">
     <div class="topbar__inner">
       <a class="logo" href="#top" aria-label="Kairat Security — на главную">
-        <img width="96" height="97" class="logo__mark" src="assets/logo-mark.webp" alt="">
-        <img width="92" height="26" class="logo__word" src="assets/wordmark.svg" alt="Kairat Security">
+        <img width="164" height="48" class="logo__word" src="assets/wordmark-v2.svg" alt="Kairat Security">
       </a>
 
       <nav class="menu" id="menu" aria-label="Основная навигация">
@@ -3167,7 +3148,7 @@
     </div>
 
     <div class="final-cta__wordmark" data-reveal data-reveal-delay="520" aria-hidden="true">
-      <img width="92" height="26" loading="lazy" decoding="async" src="assets/wordmark.svg" alt="">
+      <img width="380" height="111" loading="lazy" decoding="async" src="assets/wordmark-v2.svg" alt="">
     </div>
   </div>
 
