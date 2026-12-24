@@ -1,5 +1,5 @@
 /* Стили страниц услуг (ohrana-*, soprovozhdenie-gruzov). Главная держит свои стили внутри index.html.
-   assets/ кешируется на 30 дней: после правок давай файлу новое имя (pages-v2.css) и меняй ссылки. */
+   assets/ кешируется на 30 дней: после правок давай файлу новое имя (pages-v3.css) и меняй ссылки. */
 @font-face {
   font-family: "Druk Cyr";
   src: url("/fonts/DrukCyr-Medium.subset.woff2") format("woff2"),
@@ -73,7 +73,7 @@
   --hairline: rgba(255, 255, 255, 0.45);
   --line: rgba(255, 255, 255, 0.3);      /* рамки списка услуг (1px в макете) */
   --line-dim: rgba(255, 255, 255, 0.1);  /* разделители строк списка */
-  --label: #585858;                      /* лейблы секций [ ... ] */
+  --label: #8c8c8c;                      /* лейблы секций [ ... ] */
   --brand-red: #eb3636;
   --cursor-dot-color: rgba(255, 0, 0, 0.72);
   --cursor-outline-color: rgba(255, 0, 0, 0.43);
@@ -448,7 +448,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* ── Другие страницы ─────────────────────────────────────── */
 .more__list { margin-top: 32px; border-top: 1px solid var(--line); }
 .more__link { display: grid; grid-template-columns: 1fr 1fr 17px; align-items: center; gap: 24px; min-height: 72px; padding: 14px 0; border-bottom: 1px solid var(--line-dim); }
-.more__name { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase; opacity: .6; transition: opacity .25s; }
+.more__name { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase; opacity: .85; transition: opacity .25s; }
 .more__desc { color: var(--text-muted); font-size: 16px; line-height: 1.4; }
 .more__link svg { width: 17px; height: 14px; }
 
@@ -593,4 +593,48 @@ a.contacts__value { min-height: 44px; display: flex; align-items: center; }
   .contacts__list { width: 100%; }
   .contacts__row { grid-template-columns: 1fr; gap: 8px; min-height: 0; padding: 16px 0; }
   .contacts__value { font-size: 16px; }
+}
+
+/* Кнопки связи на первом экране: звонок залит, WhatsApp в рамке, как в нижней панели телефона. */
+.lead__aside .cta {
+  min-height: 52px;
+  padding-inline: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lead__aside .cta + .cta { margin-top: 10px; }
+.lead__aside .cta:first-child { border-color: var(--white); background: var(--white); color: #101010; }
+.lead__aside .cta:first-child::before { background: rgba(0, 0, 0, .1); }
+.lead__aside .cta:first-child path { stroke: #101010; }
+@media (max-width: 359px) { .lead__aside .cta { padding-inline: 12px; gap: 8px; font-size: 14px; white-space: nowrap; } }
+/* ── Звонок и WhatsApp внизу экрана (телефон) ────────────── */
+.callbar { display: none; }
+@media (max-width: 768px) {
+  .callbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px var(--pad-side) calc(10px + env(safe-area-inset-bottom));
+    background: #101010;
+    border-top: 1px solid var(--line);
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform .25s, visibility 0s linear .25s;
+  }
+  .callbar.is-visible { visibility: visible; transform: none; transition-delay: 0s; }
+  .callbar__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .callbar__link--main { border-color: var(--white); background: var(--white); color: #101010; }
 }

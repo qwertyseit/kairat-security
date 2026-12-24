@@ -1,5 +1,5 @@
-// Общее для главной и страниц услуг: появление блоков, печатающиеся метки, курсор.
-// assets/ кешируется на 30 дней: после правок давай файлу новое имя (ui-v2.js) и меняй ссылки.
+// Общее для главной и страниц услуг: появление блоков, печатающиеся метки, курсор, кнопки связи на телефоне.
+// assets/ кешируется на 30 дней: после правок давай файлу новое имя (ui-v3.js) и меняй ссылки.
 (() => {
   const root = document.documentElement;
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -322,4 +322,20 @@
     updateState();
     setVisible(false);
   });
+})();
+
+// Кнопки «Позвонить» и WhatsApp внизу экрана на телефоне. Прячем их там,
+// где телефон уже виден: на первом экране и в контактах.
+(() => {
+  const bar = document.querySelector('.callbar');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  const inView = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+    });
+    bar.classList.toggle('is-visible', inView.size === 0);
+  });
+  document.querySelectorAll('.hero__actions, .lead__aside, #contacts').forEach(block => observer.observe(block));
 })();
